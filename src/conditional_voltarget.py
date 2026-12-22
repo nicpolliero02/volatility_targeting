@@ -213,20 +213,3 @@ class ConditionalVolTarget(VolatilityTarget):
             backtest_data.loc[current_index, "portfolio_value"] = current_value
 
         return backtest_data
-
-
-if __name__ == "__main__":
-    volatility_target = ConditionalVolTarget(
-        # index_data_source="^SP500TR",
-        index_data_source=r"/Users/nicola/Downloads/ftse100.csv",
-        risk_free_rate_source=r"/Users/nicola/Downloads/uk_rate.csv",
-        start_date="2006-01-01",
-        end_date="2025-12-31",
-        target_volatility=0.15,
-        upper_quantile=0.80,
-        lower_quantile=0.20,
-        min_estimation_window=1000,
-    )
-    backtest = volatility_target.backtest("estimated", 502)
-    print(compute_stats(backtest))
-    plot_backtest(backtest)
